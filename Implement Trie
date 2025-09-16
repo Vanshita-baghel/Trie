@@ -1,0 +1,88 @@
+PROBLEM STATEMENT:
+A trie (pronounced as "try") or prefix tree is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. There are various applications of this data structure, such as autocomplete and spellchecker.
+
+Implement the Trie class:
+
+Trie() Initializes the trie object.
+void insert(String word) Inserts the string word into the trie.
+boolean search(String word) Returns true if the string word is in the trie (i.e., was inserted before), and false otherwise.
+boolean startsWith(String prefix) Returns true if there is a previously inserted string word that has the prefix prefix, and false otherwise.
+
+SOLUTION:
+
+class Trie {
+
+    static class Node{
+        Node[] links= new Node[26];
+        boolean flag= false;
+
+        boolean containsKey(char ch){  //O(1)
+            return links[ch-'a']!=null;
+        }
+
+        void put(char ch, Node node){   //O(1)
+            links[ch-'a']= node;
+        }
+
+        Node get(char ch){      //O(1)
+            return links[ch-'a'];
+        }
+
+        void setEnd(){      //O(1)
+            flag= true;
+        }
+
+        boolean isEnd(){        //O(1)
+            return flag;
+        }
+    }
+
+    private Node root = null;
+    public Trie() {
+        root= new Node();
+    }
+    
+    //tc= O(len); len= length of word
+    public void insert(String word) {
+        Node node= root;
+        for(int i=0; i<word.length(); i++){
+            if(!node.containsKey(word.charAt(i))){
+                node.put(word.charAt(i), new Node());
+            }
+            node= node.get(word.charAt(i));
+        }
+        node.setEnd();
+    }
+    
+    //tc= O(len); len= length of word
+    public boolean search(String word) {
+        Node node= root;
+        for(int i=0; i<word.length(); i++){
+            if(!node.containsKey(word.charAt(i))){
+                return false;
+            }
+            node= node.get(word.charAt(i));
+        }
+        return node.isEnd();
+    }
+    
+    //tc= O(len); len= length of prefix
+    public boolean startsWith(String prefix) {
+        Node node= root;
+        for(int i=0; i<prefix.length(); i++){
+            if(!node.containsKey(prefix.charAt(i))){
+                return false;
+            }
+            node= node.get(prefix.charAt(i));
+        }
+        return true;
+    }
+}
+
+/**
+ * Your Trie object will be instantiated and called as such:
+ * Trie obj = new Trie();
+ * obj.insert(word);
+ * boolean param_2 = obj.search(word);
+ * boolean param_3 = obj.startsWith(prefix);
+ */
